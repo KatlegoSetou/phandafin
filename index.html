@@ -7,15 +7,25 @@
     <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
+
     <header class="site-header no-print">
         <a class="brand" href="#" aria-label="PhandaFin home">
             <img src="artwork/pflogo-icononly.png" alt="" class="brand-mark">
             <span class="brand-word">PHANDA<span>FIN</span><small>INVOICER · VERSION 1.0</small></span>
         </a>
+
+        <!-- NEW HEADER RIGHT -->
         <div class="header-right">
-            <span class="local-badge" id="business-name"><i style="font-size: 20px">●</i>business_name</span>
-           
-        </div>
+            <button id="business-settings-trigger" class="business-settings-trigger" type="button" aria-haspopup="dialog" aria-controls="business-settings-panel">
+        <span class="settings-trigger-icon" aria-hidden="true" style="font-size: 1.3rem">⚙</span>
+        <span class="settings-trigger-copy">
+            <small></small>
+            <strong id="business-name">RUNTIME-BUILT</strong>
+        </span>
+        <span class="settings-chevron" aria-hidden="true">⌄</span>
+      </button>
+    </div>
+
     </header>
 <!---->   
 
@@ -24,24 +34,26 @@
         <section class="card no-print">
             <h2>Create Invoice</h2> 
             <label for="customer-name">Customer name</label> 
-            <input type="text" id="customer-name" placeholder="e.g. Thandi Mokoena"> 
-            <label for="product-select">Product</label> 
+            <input type="text" id="customer-name" placeholder="e.g. Muriel Setou" autocomplete="name"> 
+            <label for="product-select">Product/Service</label> 
             <select id="product-select"></select> 
+
             <label for="quantity">Quantity</label> 
-            <input type="number" id="quantity" value="1" min="1"> 
-            <button id="add-item-btn" type="button">Add Item</button>
+            <input type="number" id="quantity" value="1" min="1" step="1"> 
+            <button id="add-item-btn" type="button">Add Item<span aria-hidden="true">＋</span></button>
+            <span id="item-added-feedback" class="item-added-feedback" role="status" aria-live="polite" style="color: #00FF00; "></span>
+
             <div class="checkbox-row"> 
                 <input type="checkbox" id="delivery-checkbox">
                 <label for="delivery-checkbox">Add delivery fee</label> 
             </div>
-                <p id="message" class="message"></p>
+                <p id="message" class="message" role="alert"></p>
         </section> 
 
         <section class="action-bar no-print" style="margin-bottom: 15px; display: flex; justify-content: center; align-items: center; background-color: rgba(123, 156, 99, 0);">
             <div class="action-buttons">
                 <button id="new-invoice-btn" class="button button-outline" type="button">New invoice <span>↺</span></button>
-                <button id="print-btn" class="button button-primary print-button" type="button">Print / Save PDF
-                    ><span>↗</span></button>
+                <button id="print-btn" class="button button-primary print-button" type="button">Print / Save PDF<span>↗</span></button>
             </div>
         </section>
                 
@@ -51,7 +63,7 @@
             <div class="invoice-header">
                 <div class="invoice-brand">
                     <!-- JS: inject <img> here when the business uploads a logo; the box hides itself when empty -->
-                    <div id="invoice-business-logo" class="invoice-logo"></div>
+                    <div id="invoice-business-logo" class="invoice-logo" aria-hidden="true"></div>
                     <div>
                         <h2 id="invoice-business-name"></h2>
                         <p id="invoice-business-address"></p>
@@ -105,7 +117,7 @@
                         <dl>
                             <dt>Bank</dt>
                             <dd id="invoice-bank"></dd>
-                            <dt>Account name</dt>
+                            <dt>Account type</dt>
                             <dd id="invoice-bank-name"></dd>
                             <dt>Account no.</dt>
                             <dd id="invoice-account-number"></dd>
@@ -144,18 +156,100 @@
             <div class="flag-ribbon" aria-hidden="true"></div>
         </section>
 
+
+        <!-- settings card popout -->
+        <div id="settings-backdrop" class="settings-backdrop no-print" hidden></div>
+
+        <aside id="business-settings-panel" class="settings-drawer no-print" role="dialog" aria-modal="true" aria-labelledby="settings-title" aria-hidden="true" hidden>
+
+          <div class="settings-drawer-header">
+            <div>
+                <p class="eyebrow dark-eyebrow">YOUR BUSINESS PROFILE</p>
+                <h2 id="settings-title">Company settings</h2>
+                <p class="muted">These details appear on your invoices.</p>
+            </div>
+            
+            <button id="close-settings-btn" class="icon-button" type="button" aria-label="Close settings">×</button>
+        </div>
+
+        <form id="settings-form">
+            <div class="settings-section">
+                <h3>Business details</h3>
+                <div class="settings-grid">
+                    <label class="wide">Business name
+                        <input id="setting-business-name" name="business_name" type="text" required maxlength="100">
+                    </label>
+
+                    <label class="wide">Business address
+                        <textarea id="setting-business-address" name="business_address" rows="2" maxlength="240"></textarea>
+                    </label>
+                
+                    <label>Phone number
+                        <input id="setting-business-phone" name="business_phone" type="tel" maxlength="40">
+                    </label>
+                    
+                    <label>VAT number 
+                        <span class="optional-label">(optional)</span>
+                        <input id="setting-vat-number" name="vat_number" type="text" maxlength="40">
+                    </label>
+                </div>
+            </div>
+            
+            <div class="settings-section">
+                <h3>Invoice logo</h3>
+                <p class="settings-help">Upload your company logo. It will appear at the top left of the invoice beside your business name. Leave it empty for a text-only invoice.</p>
+                
+                <div class="logo-upload-row">
+                    <div id="logo-upload-preview" class="logo-upload-preview">
+                    <span>LOGO</span>
+                </div>
+
+                <div class="logo-upload-controls">
+                    <label class="file-picker-label" for="setting-business-logo">Choose logo</label>
+                    <input id="setting-business-logo" type="file" accept="image/png,image/jpeg,image/webp,image/svg+xml">
+                    <button id="remove-logo-btn" class="text-button" type="button" hidden>Remove logo</button>
+                    <small>PNG, JPG, WEBP or SVG · Max 2 MB</small>
+                </div>
+            </div>
+
+            <div class="settings-section">
+                <h3>Invoice footer</h3>
+                <label class="toggle-row" for="show-phandafin-footer">
+                    <input id="show-phandafin-footer" type="checkbox">
+                    <span class="toggle-ui" aria-hidden="true"></span>
+                    <span>
+                        <strong>Show “Invoiced free with PhandaFin”</strong>
+                        <small>Turn this off for businesses with lifetime, no-ads access.</small>
+                    </span>
+                </label>
+            </div>
+
+            <div class="settings-actions">
+            <span id="settings-save-note" class="save-note" role="status" aria-live="polite"></span>
+            
+            <div>
+                <button id="cancel-settings-btn" class="button button-outline" type="button">Cancel</button>
+                <button class="button button-primary" type="submit">Save changes</button>
+            </div>
+        </div>
+    </form>
+</aside>
+
+            
+<!-- end of invoice -->
+
         <section class="action-bar no-print" style="margin-bottom: 15px; display: flex; justify-content: center; align-items: center; background-color: rgba(123, 156, 99, 0);">
            
             <div class="action-buttons">
                 <button id="new-invoice-btn" class="button button-outline" type="button">New invoice <span>↺</span></button>
-                <button id="print-btn" class="button button-primary print-button" type="button">Print / Save PDF                 ><span>↗</span></button>
+                <button id="print-btn" class="button button-primary print-button" type="button">Print / Save PDF><span>↗</span></button>
             </div>
-            
         </section>
 
-        <footer class="site-footer no-print"><span>PHANDAFIN <b>●</b> INVOICER V1.0</span><span>DESIGNED FOR SOUTH AFRICA <b>✳</b></span></footer>
-      
-
+        <footer class="site-footer no-print">
+            <span>PHANDAFIN <b>●</b> INVOICER V1.0</span>
+            <span>DESIGNED FOR SOUTH AFRICA <b>✳</b></span>
+        </footer>
         
     </main> 
     
