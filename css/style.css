@@ -499,6 +499,216 @@ input::placeholder {
     font-size: 9px;
 }
 
+/* SETTINGS CARD START */
+
+.settings-backdrop {
+	position: fixed;
+	inset: 0;
+	z-index: 1000;
+	background: #10271dcc;
+	backdrop-filter: blur(3px);
+}
+.settings-drawer {
+	position: fixed;
+	z-index: 1001;
+	top: 0;
+	right: 0;
+	width: min(540px, 100%);
+	height: 100dvh;
+	overflow-y: auto;
+	padding: 30px clamp(20px, 4vw, 38px);
+	background: #fffefa;
+	box-shadow: -18px 0 55px #10271d26;
+	transform: translateX(102%);
+	transition: transform 0.25s ease;
+}
+.settings-drawer.is-open {
+	transform: translateX(0);
+}
+.settings-drawer-header {
+	display: flex;
+	justify-content: space-between;
+	align-items: flex-start;
+	gap: 18px;
+	padding-bottom: 23px;
+	border-bottom: 1px solid var(--line);
+}
+.settings-drawer-header h2 {
+	margin: 0;
+	color: var(--forest);
+	font:
+		800 27px/1.1 "Manrope",
+		Arial,
+		sans-serif;
+	letter-spacing: -0.04em;
+}
+.settings-drawer-header .muted {
+	margin: 8px 0 0;
+}
+.settings-drawer .icon-button {
+	width: 36px;
+	height: 36px;
+	font-size: 24px;
+	flex: none;
+}
+.settings-section {
+	padding: 23px 0;
+	border-bottom: 1px solid var(--line);
+}
+.settings-section h3 {
+	margin: 0 0 14px;
+	color: var(--forest);
+	font:
+		800 13px "Manrope",
+		Arial,
+		sans-serif;
+}
+.settings-help {
+	margin: -5px 0 15px;
+	color: #78867d;
+	font-size: 11px;
+	line-height: 1.6;
+}
+.settings-drawer .settings-grid {
+	gap: 13px;
+}
+.settings-drawer .settings-grid label {
+	display: block;
+	color: #526258;
+	font-size: 10px;
+	font-weight: 800;
+	letter-spacing: 0.04em;
+}
+.settings-drawer input:not([type="file"]),
+.settings-drawer textarea {
+	width: 100%;
+	min-height: 42px;
+	padding: 10px 12px;
+	border: 1px solid #dfe6de;
+	border-radius: 6px;
+	background: white;
+	color: var(--ink);
+	font-size: 13px;
+	letter-spacing: 0;
+	text-transform: none;
+	margin-top: 7px;
+}
+.settings-drawer textarea {
+	min-height: 70px;
+	resize: vertical;
+}
+.settings-drawer input:focus,
+.settings-drawer textarea:focus {
+	outline: 2px solid #16834e30;
+	border-color: #16834e;
+}
+.optional-label {
+	font-weight: 400;
+	color: #8b968e;
+}
+.logo-upload-row {
+	display: flex;
+	align-items: center;
+	gap: 15px;
+}
+.logo-upload-preview {
+	width: 88px;
+	height: 76px;
+	display: grid;
+	place-items: center;
+	overflow: hidden;
+	border: 1px dashed #cbd8ce;
+	border-radius: 8px;
+	background: repeating-conic-gradient(#f2f4ef 0% 25%, #fff 0% 50%) 50%/14px
+		14px;
+	color: #9aa69d;
+	font-size: 10px;
+	font-weight: 800;
+	letter-spacing: 0.1em;
+}
+.logo-upload-preview img {
+	max-width: 100%;
+	max-height: 100%;
+	object-fit: contain;
+}
+.logo-upload-controls {
+	display: flex;
+	flex-direction: column;
+	align-items: flex-start;
+	gap: 7px;
+}
+.logo-upload-controls input[type="file"] {
+	position: absolute;
+	width: 1px;
+	height: 1px;
+	overflow: hidden;
+	clip: rect(0, 0, 0, 0);
+	white-space: nowrap;
+}
+.file-picker-label {
+	display: inline-flex;
+	align-items: center;
+	padding: 9px 13px;
+	border: 1px solid #dce5dc;
+	border-radius: 6px;
+	background: #fff;
+	color: var(--forest);
+	font-size: 11px;
+	font-weight: 800;
+	cursor: pointer;
+}
+.file-picker-label:hover {
+	background: #f2f7f2;
+}
+.logo-upload-controls small {
+	font-size: 9px;
+	color: #89958c;
+}
+.text-button {
+	padding: 0;
+	margin: 0;
+	background: transparent !important;
+	color: #b54736 !important;
+	border: 0 !important;
+	font-size: 10px;
+	text-transform: none;
+	letter-spacing: 0;
+}
+.toggle-row {
+	align-items: center;
+	margin: 0;
+}
+.toggle-row input {
+	position: absolute !important;
+	opacity: 0 !important;
+	width: 1px !important;
+	height: 1px !important;
+}
+.toggle-row input:focus-visible + .toggle-ui {
+	outline: 3px solid #16834e55;
+	outline-offset: 3px;
+}
+.toggle-row strong {
+	font-size: 11px;
+}
+.toggle-row small {
+	font-size: 10px;
+	line-height: 1.5;
+}
+.settings-actions {
+	position: sticky;
+	bottom: -30px;
+	margin: 0 -1px;
+	padding: 16px 0 30px;
+	background: #fffefa;
+	border-top: 1px solid var(--line);
+}
+.settings-actions .button {
+	margin: 0 0 0 7px;
+}
+
+/* SETTINGS CARD END */
+
 .tiny-spark {
     color: var(--orange);
     margin-right: 5px;
