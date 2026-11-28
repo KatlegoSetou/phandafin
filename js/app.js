@@ -89,11 +89,10 @@ async function loadData() {
 }
 
 function applySettings() {
-    businessNameHeading.textContent = settings.business_name;
+    businessNameHeading.textContent = "● " + settings.business_name;
     invoiceBusinessName.textContent = settings.business_name;
     invoiceBusinessAddress.textContent = settings.business_address;
     invoiceBusinessPhone.textContent = settings.business_phone;
-    document.title = settings.business_name + " Invoice";
 }
 
 function fillProductDropdown() {

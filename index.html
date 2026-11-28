@@ -3,14 +3,21 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>PhandaFin: Invoice Generator</title>
+    <title>PhandaFin Invoicer v1.0</title>
     <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
-    <header class="no-print">
-        <h1 id="business-name">Business Name</h1>
-        <p>Invoice Generator</p>
+    <header class="site-header no-print">
+        <a class="brand" href="#" aria-label="PhandaFin home">
+            <img src="artwork/pflogo-icononly.png" alt="" class="brand-mark">
+            <span class="brand-word">PHANDA<span>FIN</span><small>INVOICER · VERSION 1.0</small></span>
+        </a>
+        <div class="header-right">
+            <span class="local-badge" id="business-name"><i style="font-size: 20px">●</i>business_name</span>
+           
+        </div>
     </header>
+<!---->   
 
     <main> 
         <!-- Form section -->
@@ -29,53 +36,127 @@
             </div>
                 <p id="message" class="message"></p>
         </section> 
-                
-        <!-- Invoice section -->
-        <section id="invoice" class="card">
-            <div class="invoice-header">
-                <div>
-                    <h2 id="invoice-business-name"></h2>
-                    <p id="invoice-business-address"></p>
-                    <p id="invoice-business-phone"></p>
-                </div>
-                <div class="invoice-meta">
-                    <p><strong>Invoice #:</strong> 
-                        <span id="invoice-number"></span>
-                    </p>
-                    <p><strong>Date:</strong> 
-                        <span id="invoice-date"></span>
-                    </p>
-                </div>
-            </div>
-            <p><strong>Bill to:</strong> 
-                <span id="invoice-customer">—</span>
-            </p>
-            <table>
-                <thead>
-                    <tr>
-                        <th>Product</th>
-                        <th>Qty</th>
-                        <th>Unit Price</th>
-                        <th>Line Total</th>
-                        <th class="no-print">Action</th>
-                    </tr>
-                </thead>
-                <tbody id="items-body"></tbody>
-            </table>
 
-            <div class="totals">
-                <p>Subtotal: <span id="subtotal"></span></p>
-                <p>Delivery: <span id="delivery"></span></p>
-                <p>VAT (<span id="vat-percent"></span>%): <span id="vat-amount"></span></p>
-                <p class="grand-total">Total: <span id="grand-total"></span></p>
+        <section class="action-bar no-print" style="margin-bottom: 15px; display: flex; justify-content: center; align-items: center; background-color: rgba(123, 156, 99, 0);">
+            <div class="action-buttons">
+                <button id="new-invoice-btn" class="button button-outline" type="button">New invoice <span>↺</span></button>
+                <button id="print-btn" class="button button-primary print-button" type="button">Print / Save PDF
+                    ><span>↗</span></button>
             </div>
         </section>
+                
+        <!-- Invoice section. Fonts load via the @import at the top of style.css. Logos live in assets/. -->
+        <section id="invoice" class="card">
+        
+            <div class="invoice-header">
+                <div class="invoice-brand">
+                    <!-- JS: inject <img> here when the business uploads a logo; the box hides itself when empty -->
+                    <div id="invoice-business-logo" class="invoice-logo"></div>
+                    <div>
+                        <h2 id="invoice-business-name"></h2>
+                        <p id="invoice-business-address"></p>
+                        <p id="invoice-business-phone"></p>
+                        <p id="invoice-business-vat" class="muted"></p>
+                    </div>
+                </div>
+                <!-- JS: set to "Tax Invoice" when the business is VAT-registered -->
+                <p id="invoice-title" class="invoice-title">Invoice</p>
+            </div>
+        
+            <div class="invoice-parties">
+                <div class="invoice-block">
+                    <p class="invoice-label">Billed to</p>
+                    <p id="invoice-customer">—</p>
+                    <p id="invoice-customer-address"></p>
+                    <p id="invoice-customer-vat" class="muted"></p>
+                </div>
+                <div class="invoice-block invoice-meta accent">
+                    <p class="invoice-label">Invoice details</p>
+                    <dl>
+                        <dt>Invoice no.</dt>
+                        <dd id="invoice-number"></dd>
+                        <dt>Date</dt>
+                        <dd id="invoice-date"></dd>
+                        <dt>Due</dt>
+                        <dd id="invoice-due"></dd>
+                        <dt>Reference</dt>
+                        <dd id="invoice-ref"></dd>
+                    </dl>
+                </div>
+            </div>
+        
+            <div class="invoice-body">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Product / service</th>
+                            <th>Qty</th>
+                            <th>Unit Price</th>
+                            <th>Line Total</th>
+                            <th class="no-print">Action</th>
+                        </tr>
+                    </thead>
+                    <tbody id="items-body"></tbody>
+                </table>
+        
+                <div class="invoice-summary">
+                    <div id="invoice-payment" class="invoice-payment">
+                        <p class="invoice-label">Pay by EFT</p>
+                        <dl>
+                            <dt>Bank</dt>
+                            <dd id="invoice-bank"></dd>
+                            <dt>Account name</dt>
+                            <dd id="invoice-bank-name"></dd>
+                            <dt>Account no.</dt>
+                            <dd id="invoice-account-number"></dd>
+                            <dt>Branch code</dt>
+                            <dd id="invoice-branch-code"></dd>
+                            <dt>Reference</dt>
+                            <dd id="invoice-payment-ref"></dd>
+                        </dl>
+                        <p id="invoice-notes" class="invoice-notes"></p>
+                    </div>
+                    <div class="totals">
+                        <p>Subtotal <span id="subtotal"></span></p>
+                        <p>Delivery <span id="delivery"></span></p>
+                        <p class="vat-row">VAT (<span id="vat-percent"></span>%) <span id="vat-amount"></span></p>
+                        <div class="grand-total">
+                            <span class="grand-total-label">Total due</span>
+                            <span id="grand-total"></span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+    
+        
+            <!-- TODO: replace the [bracketed] placeholders with the real PhandaFin details -->
+            <footer id="invoice-footer" class="invoice-footer">
+                <img src="artwork\pflogo-icononly.png" alt="PhandaFin">
+                <div>
+                    <p class="invoice-label">Invoiced free with PhandaFin</p>
+                    <p>
+                        <strong>www.phandafin.co.za</strong>
+                    </p>
+                </div>
+                <address>+27 79 595 2725<br>hello@phandafin.co.za</address>
+            </footer>
+        
+            <div class="flag-ribbon" aria-hidden="true"></div>
+        </section>
 
-        <!-- Action buttons -->
-            <div class="actions no-print"> 
-                <button id="print-btn" type="button">Print / Save as PDF</button>
-                <button id="new-invoice-btn" type="button">New Invoice</button> 
-            </div> 
+        <section class="action-bar no-print" style="margin-bottom: 15px; display: flex; justify-content: center; align-items: center; background-color: rgba(123, 156, 99, 0);">
+           
+            <div class="action-buttons">
+                <button id="new-invoice-btn" class="button button-outline" type="button">New invoice <span>↺</span></button>
+                <button id="print-btn" class="button button-primary print-button" type="button">Print / Save PDF                 ><span>↗</span></button>
+            </div>
+            
+        </section>
+
+        <footer class="site-footer no-print"><span>PHANDAFIN <b>●</b> INVOICER V1.0</span><span>DESIGNED FOR SOUTH AFRICA <b>✳</b></span></footer>
+      
+
+        
     </main> 
     
     <script src="js/app.js"></script>
